@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================================================
+    Sub Task 1: HTML Structure
+    Sub Task 2: CSS (External linked + Internal styles)
+  ================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Feedback Registration Form | DevOps CA2</title>
+  <meta name="description" content="Student Feedback Registration Form for collecting course and faculty feedback with validation." />
+
+  <!-- Sub Task 2: External CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Sub Task 2: Internal CSS (component-level overrides) -->
+  <style>
+    /* ── Internal CSS: Page-specific accent adjustments ── */
+
+    /* Floating label animation for textarea */
+    .textarea-wrapper {
+      position: relative;
+    }
+
+    .textarea-wrapper .input-icon {
+      top: 18px;
+      transform: none;
+    }
+
+    /* Word count progress ring */
+    .word-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .word-count-num {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .word-count-num.met {
+      color: var(--success);
+    }
+
+    /* Radio group invalid state highlight */
+    .radio-group.invalid-group .radio-option label {
+      border-color: var(--error);
+    }
+
+    /* Ripple on submit button */
+    @keyframes ripple {
+      from { transform: scale(0); opacity: 0.6; }
+      to   { transform: scale(2.5); opacity: 0; }
+    }
+
+    .ripple-circle {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    /* Tooltip helper */
+    .field-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Focus glow ring on select */
+    select:focus {
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ── Page Header ── -->
+  <header class="page-header" role="banner">
+    <div class="logo-badge">
+      <span>🎓</span>
+      <span>DevOps CA2 — Academic Feedback Portal</span>
+    </div>
+    <h1>Student Feedback<br/>Registration Form</h1>
+    <p>Share your thoughts to help us improve the learning experience.</p>
+  </header>
+
+  <!-- ── Form Card ── -->
+  <main>
+    <div class="form-card" role="main">
+
+      <!-- Progress Bar -->
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <!-- ====================================================
+           Sub Task 1: HTML Form Fields
+           Sub Task 3: JavaScript Validation triggered via JS
+      ==================================================== -->
+      <form id="feedback-form" novalidate autocomplete="off" aria-label="Student Feedback Form">
+
+        <!-- ── Section: Personal Info ── -->
+        <div class="form-section">
+          <div class="form-section-title">Personal Information</div>
+
+          <div class="form-row">
+
+            <!-- Student Name -->
+            <div class="form-group">
+              <label for="student-name">
+                Student Name <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="student-name"
+                  name="studentName"
+                  placeholder="e.g. Rudra Sharma"
+                  maxlength="80"
+                  aria-required="true"
+                  aria-describedby="name-error"
+                />
+                <span class="input-icon" aria-hidden="true">👤</span>
+              </div>
+              <div class="error-msg" id="name-error" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- Email ID -->
+            <div class="form-group">
+              <label for="email-id">
+                Email ID <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="email"
+                  id="email-id"
+                  name="emailId"
+                  placeholder="student@college.edu"
+                  maxlength="100"
+                  aria-required="true"
+                  aria-describedby="email-error"
+                />
+                <span class="input-icon" aria-hidden="true">📧</span>
+              </div>
+              <div class="error-msg" id="email-error" role="alert" aria-live="polite"></div>
+            </div>
+
+          </div><!-- /.form-row -->
+
+          <div class="form-row">
+
+            <!-- Mobile Number -->
+            <div class="form-group">
+              <label for="mobile-number">
+                Mobile Number <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <input
+                  type="tel"
+                  id="mobile-number"
+                  name="mobileNumber"
+                  placeholder="10-digit number"
+                  maxlength="15"
+                  aria-required="true"
+                  aria-describedby="mobile-error"
+                />
+                <span class="input-icon" aria-hidden="true">📱</span>
+              </div>
+              <div class="error-msg" id="mobile-error" role="alert" aria-live="polite"></div>
+            </div>
+
+            <!-- Department -->
+            <div class="form-group">
+              <label for="department">
+                Department <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="input-wrapper">
+                <select
+                  id="department"
+                  name="department"
+                  aria-required="true"
+                  aria-describedby="dept-error"
+                >
+                  <option value="">— Select Department —</option>
+                  <option value="cse">Computer Science &amp; Engineering</option>
+                  <option value="it">Information Technology</option>
+                  <option value="ece">Electronics &amp; Communication</option>
+                  <option value="mech">Mechanical Engineering</option>
+                  <option value="civil">Civil Engineering</option>
+                  <option value="eee">Electrical &amp; Electronics</option>
+                  <option value="mca">MCA</option>
+                  <option value="mba">MBA</option>
+                </select>
+                <span class="input-icon" aria-hidden="true">🏛️</span>
+              </div>
+              <div class="error-msg" id="dept-error" role="alert" aria-live="polite"></div>
+            </div>
+
+          </div><!-- /.form-row -->
+        </div><!-- /.form-section -->
+
+        <!-- ── Section: Gender ── -->
+        <div class="form-section">
+          <div class="form-section-title">Gender</div>
+          <div class="form-group">
+            <label>
+              Select Gender <span class="required" aria-label="required">*</span>
+            </label>
+            <div class="radio-group" id="gender-group" role="radiogroup" aria-describedby="gender-error">
+              <div class="radio-option">
+                <input type="radio" id="gender-male"   name="gender" value="male" />
+                <label for="gender-male">♂ Male</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="gender-female" name="gender" value="female" />
+                <label for="gender-female">♀ Female</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="gender-other"  name="gender" value="other" />
+                <label for="gender-other">⚧ Other</label>
+              </div>
+            </div>
+            <div class="error-msg" id="gender-error" role="alert" aria-live="polite"></div>
+          </div>
+        </div><!-- /.form-section -->
+
+        <!-- ── Section: Feedback ── -->
+        <div class="form-section">
+          <div class="form-section-title">Feedback</div>
+          <div class="form-group">
+            <label for="feedback-comments">
+              Feedback Comments <span class="required" aria-label="required">*</span>
+            </label>
+            <div class="input-wrapper textarea-wrapper">
+              <textarea
+                id="feedback-comments"
+                name="feedbackComments"
+                placeholder="Share your detailed feedback about the course, faculty, or infrastructure... (minimum 10 words)"
+                maxlength="1000"
+                rows="5"
+                aria-required="true"
+                aria-describedby="feedback-error"
+              ></textarea>
+              <span class="input-icon" aria-hidden="true">💬</span>
+            </div>
+            <div class="word-progress">
+              <span class="word-count-num" id="word-count">0</span>
+              <span>/10 words minimum</span>
+            </div>
+            <div class="error-msg" id="feedback-error" role="alert" aria-live="polite"></div>
+          </div>
+        </div><!-- /.form-section -->
+
+        <!-- ── Action Buttons ── -->
+        <div class="btn-group">
+          <button
+            type="submit"
+            id="submit-btn"
+            class="btn btn-primary"
+            aria-label="Submit feedback form"
+          >
+            <span>🚀</span>
+            <span>Submit Feedback</span>
+          </button>
+          <button
+            type="reset"
+            id="reset-btn"
+            class="btn btn-secondary"
+            aria-label="Reset feedback form"
+          >
+            <span>🔄</span>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <!-- ── Success Banner ── -->
+        <div id="success-banner" role="status" aria-live="polite">
+          <span class="success-icon">✅</span>
+          <div class="success-text">
+            <strong>Feedback Submitted Successfully!</strong>
+            <span>Thank you. Your feedback has been recorded.</span>
+          </div>
+        </div>
+
+      </form><!-- /#feedback-form -->
+    </div><!-- /.form-card -->
+  </main>
+
+</div><!-- /.page-wrapper -->
+
+<!-- ================================================
+     Sub Task 3: JavaScript Validation (External)
+================================================ -->
+<script src="validate.js"></script>
+
+</body>
+</html>
